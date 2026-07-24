@@ -1,7 +1,6 @@
 extends Node
 
 @onready var pause_screen = load(Registry.UID["pause_screen"]).instantiate()
-
 var canvas_layer = CanvasLayer.new()
 
 func _ready() -> void:
