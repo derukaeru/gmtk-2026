@@ -15,7 +15,7 @@ enum STATES {
 	WON
 }
 var old_state: STATES = STATES.DEFAULT
-var state: STATES = STATES.DEFAULT
+var state: STATES = STATES.PLAYER_TURN
 
 var items: Array[Item] = []
 
@@ -91,3 +91,8 @@ func spawn_item(item_name: String) -> void:
 	items.append(item)
 	
 	EventBus.add_item.emit(item)
+
+func spawn_item_hand() -> void:
+	for i in range(3):
+		get_tree().create_timer(0.5 * (i + 1)).timeout.connect(spawn_item.bind("stake"))
+		
