@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clh5o8jwo1ay0"]
 
 [ext_resource type="Script" uid="uid://dws8m4y7b4wyw" path="res://scenes/entities/dracula.gd" id="1_i6omd"]
+[ext_resource type="Texture2D" uid="uid://1fnwpmi6b56h" path="res://assets/sprites/dracula.png" id="2_catft"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x36w1"]
 
@@ -11,5 +12,6 @@ script = ExtResource("1_i6omd")
 shape = SubResource("SphereShape3D_x36w1")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1290295310]
-billboard = 1
+billboard = 2
 texture_filter = 0
+texture = ExtResource("2_catft")

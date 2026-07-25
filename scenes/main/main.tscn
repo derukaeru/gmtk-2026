@@ -285,7 +285,7 @@ script = ExtResource("1_l3cfh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6588733)
 
 [node name="dracula" parent="." unique_id=1466895311 instance=ExtResource("3_l3cfh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0576549, -2.8206189)
 
 [node name="item_slots" type="Node3D" parent="." unique_id=258677090]
 

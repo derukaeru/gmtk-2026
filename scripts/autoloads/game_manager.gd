@@ -17,8 +17,6 @@ enum STATES {
 var old_state: STATES = STATES.DEFAULT
 var state: STATES = STATES.PLAYER_TURN
 
-var items: Array[Item] = []
-
 func _ready() -> void:
 	add_child(canvas_layer)
 	canvas_layer.layer = 5
@@ -85,10 +83,9 @@ func tick_timer() -> void:
 
 func spawn_item(item_name: String) -> void:
 	if not Registry.UID.has(item_name): return
-	if items.size() >= 4: return
 	
 	var item: Item = load(Registry.UID[item_name]).instantiate()
-	items.append(item)
+	item.item_name = item_name
 	
 	EventBus.add_item.emit(item)
 
@@ -96,3 +93,8 @@ func spawn_item_hand() -> void:
 	for i in range(3):
 		get_tree().create_timer(0.5 * (i + 1)).timeout.connect(spawn_item.bind("stake"))
 		
+func use_item(item_name: String) -> void:
+	match item_name:
+		pass
+	
+	state = STATES.DRACULA_TURN

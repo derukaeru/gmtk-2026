@@ -1,6 +1,9 @@
 class_name Item extends Area3D
 
 @onready var animation: AnimationPlayer = $AnimationPlayer
+var item_index: int = -1
+var item_name: String = ""
+var used: bool = false
 
 func _ready() -> void:
 	animation.play("spawn")
@@ -12,12 +15,17 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 	if GameManager.state != GameManager.STATES.PLAYER_TURN: return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			GameManager.use_item(item_name)
+			used = true
+			
 			animation.play("pickup")
+			await animation.animation_finished
+			queue_free()
 
 func _on_mouse_entered() -> void:
-	if GameManager.state != GameManager.STATES.PLAYER_TURN: return
+	if GameManager.state != GameManager.STATES.PLAYER_TURN or used: return
 	animation.play("hover")
 
 func _on_mouse_exited() -> void:
-	if GameManager.state != GameManager.STATES.PLAYER_TURN: return
+	if GameManager.state != GameManager.STATES.PLAYER_TURN or used: return
 	animation.play_backwards("hover")

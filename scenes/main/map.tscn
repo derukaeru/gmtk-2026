@@ -12,14 +12,42 @@ background_mode = 2
 sky = SubResource("Sky_6do1y")
 tonemap_mode = 2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6do1y"]
+albedo_color = Color(0.16410872, 0.113057174, 0.08658791, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_ugjdr"]
+material = SubResource("StandardMaterial3D_6do1y")
 size = Vector2(8, 10)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqd27"]
+albedo_color = Color(0.23799154, 0.17010358, 0.13491598, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_6do1y"]
+material = SubResource("StandardMaterial3D_oqd27")
 size = Vector2(10, 4)
 orientation = 0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diq8l"]
+albedo_color = Color(0.37960318, 0.27728087, 0.22617278, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nbn0q"]
+material = SubResource("StandardMaterial3D_diq8l")
+size = Vector2(10, 4)
+orientation = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_av8ma"]
+albedo_color = Color(0.47520614, 0.35535526, 0.29555318, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_oqd27"]
+material = SubResource("StandardMaterial3D_av8ma")
+size = Vector2(8, 4)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qs0vq"]
+albedo_color = Color(0.27684072, 0.2002581, 0.16057307, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dvu8d"]
+material = SubResource("StandardMaterial3D_qs0vq")
 size = Vector2(8, 4)
 orientation = 2
 
@@ -53,7 +81,7 @@ mesh = SubResource("PlaneMesh_6do1y")
 
 [node name="wall2" type="MeshInstance3D" parent="room" unique_id=1849282191]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 2, 0)
-mesh = SubResource("PlaneMesh_6do1y")
+mesh = SubResource("PlaneMesh_nbn0q")
 
 [node name="wall3" type="MeshInstance3D" parent="room" unique_id=1381504071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
@@ -61,7 +89,7 @@ mesh = SubResource("PlaneMesh_oqd27")
 
 [node name="wall4" type="MeshInstance3D" parent="room" unique_id=2136238898]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2, 5)
-mesh = SubResource("PlaneMesh_oqd27")
+mesh = SubResource("PlaneMesh_dvu8d")
 
 [node name="ceiling" type="MeshInstance3D" parent="room" unique_id=711924049]
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 4, 0)
