@@ -17,6 +17,8 @@ enum STATES {
 var old_state: STATES = STATES.DEFAULT
 var state: STATES = STATES.DEFAULT
 
+var items: Array[Item] = []
+
 func _ready() -> void:
 	add_child(canvas_layer)
 	canvas_layer.layer = 5
@@ -80,3 +82,12 @@ func tick_timer() -> void:
 	
 	if time_left <= 0:
 		state = STATES.LOST
+
+func spawn_item(item_name: String) -> void:
+	if not Registry.UID.has(item_name): return
+	if items.size() >= 4: return
+	
+	var item: Item = load(Registry.UID[item_name]).instantiate()
+	items.append(item)
+	
+	EventBus.add_item.emit(item)

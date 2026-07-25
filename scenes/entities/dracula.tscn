@@ -9,3 +9,7 @@ script = ExtResource("1_i6omd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1057556199]
 shape = SubResource("SphereShape3D_x36w1")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1290295310]
+billboard = 1
+texture_filter = 0

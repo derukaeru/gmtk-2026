@@ -23,6 +23,10 @@ SceneChanger="*uid://dxym8td00un32"
 Util="*uid://3vvk5uxl77it"
 EventBus="*uid://18qshvwet1rx"
 
+[debug]
+
+gdscript/warnings/unused_signal=0
+
 [display]
 
 window/size/viewport_width=1024
@@ -39,6 +43,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

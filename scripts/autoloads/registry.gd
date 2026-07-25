@@ -11,5 +11,5 @@ var UID: Dictionary = {
 	"dracula": "uid://clh5o8jwo1ay0",
 	
 	# items
-	
+	"stake": "uid://bh12eukujg7ie"
 }
