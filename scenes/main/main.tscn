@@ -13,3 +13,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6588733)
 
 [node name="dracula" parent="." unique_id=1466895311 instance=ExtResource("3_l3cfh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="item_slots" type="Node3D" parent="." unique_id=258677090]
+
+[node name="item_1" type="Marker3D" parent="item_slots" unique_id=1662409380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0134469, 1.0224378, 1.0011392)
+
+[node name="item_2" type="Marker3D" parent="item_slots" unique_id=448676435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034406424, 1.0224378, 1.0011392)
+
+[node name="item_3" type="Marker3D" parent="item_slots" unique_id=1161932808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1106832, 1.0224378, 1.0011392)

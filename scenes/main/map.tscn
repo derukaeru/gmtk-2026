@@ -26,7 +26,11 @@ orientation = 2
 [sub_resource type="PlaneMesh" id="PlaneMesh_av8ma"]
 size = Vector2(8, 10)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ugjdr"]
+albedo_color = Color(0.09070184, 0.17474699, 0.24128297, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_ugjdr"]
+material = SubResource("StandardMaterial3D_ugjdr")
 size = Vector3(3, 1, 3)
 
 [node name="map" type="Node3D" unique_id=783881782]

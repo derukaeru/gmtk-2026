@@ -25,8 +25,8 @@ EventBus="*uid://18qshvwet1rx"
 
 [display]
 
-window/size/viewport_width=896
-window/size/viewport_height=632
+window/size/viewport_width=1024
+window/size/viewport_height=728
 window/stretch/mode="viewport"
 
 [editor_plugins]
