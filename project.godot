@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="gmtk-2026"
+run/main_scene="uid://3foheld5syng"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -20,6 +21,13 @@ GameManager="*uid://b2ppsed4mrg0m"
 Registry="*uid://b2boji1g003r0"
 SceneChanger="*uid://dxym8td00un32"
 Util="*uid://3vvk5uxl77it"
+EventBus="*uid://18qshvwet1rx"
+
+[display]
+
+window/size/viewport_width=896
+window/size/viewport_height=632
+window/stretch/mode="viewport"
 
 [editor_plugins]
 

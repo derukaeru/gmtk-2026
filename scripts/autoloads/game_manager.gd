@@ -1,7 +1,21 @@
 extends Node
 
-@onready var pause_screen = load(Registry.UID["pause_screen"]).instantiate()
+@onready var pause_screen = load(Registry.UID.pause_screen).instantiate()
 var canvas_layer = CanvasLayer.new()
+
+const DEFAULT_TIME: int = 120
+var time_left: int = DEFAULT_TIME
+
+enum STATES {
+	DEFAULT,
+	STARTED,
+	PLAYER_TURN,
+	DRACULA_TURN,
+	LOST,
+	WON
+}
+var old_state: STATES = STATES.DEFAULT
+var state: STATES = STATES.DEFAULT
 
 func _ready() -> void:
 	add_child(canvas_layer)
@@ -21,3 +35,48 @@ func _process(_d) -> void:
 			get_tree().paused = true
 			pause_screen.show()
 			Util.mouse_visible()
+	
+	if state != old_state:
+		state_changed()
+
+func state_changed() -> void:
+	if state == old_state: return
+	
+	var changed_state: STATES = state
+	old_state = state
+	
+	match changed_state:
+		STATES.STARTED:
+			start_game()
+		STATES.PLAYER_TURN:
+			start_player_turn()
+		STATES.DRACULA_TURN:
+			start_dracula_turn()
+		STATES.LOST:
+			win()
+		STATES.WON:
+			lose()
+
+func start_game() -> void:
+	state = STATES.PLAYER_TURN
+
+func start_player_turn() -> void:
+	pass
+
+func start_dracula_turn() -> void:
+	pass
+
+func lose() -> void:
+	pass
+
+func win() -> void:
+	pass
+
+func reset() -> void:
+	pass
+
+func tick_timer() -> void:
+	time_left -= 5
+	
+	if time_left <= 0:
+		state = STATES.LOST

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://clh5o8jwo1ay0"]
+
+[ext_resource type="Script" uid="uid://dws8m4y7b4wyw" path="res://scenes/entities/dracula.gd" id="1_i6omd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x36w1"]
+
+[node name="dracula" type="CharacterBody3D" unique_id=1466895311]
+script = ExtResource("1_i6omd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1057556199]
+shape = SubResource("SphereShape3D_x36w1")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3foheld5syng"]
+
+[ext_resource type="PackedScene" uid="uid://1gnvl2ad6xeb" path="res://scenes/main/map.tscn" id="1_hyk8p"]
+[ext_resource type="PackedScene" uid="uid://80h3cvw7egc0" path="res://scenes/entities/player.tscn" id="2_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://clh5o8jwo1ay0" path="res://scenes/entities/dracula.tscn" id="3_l3cfh"]
+
+[node name="main" type="Node3D" unique_id=888893369]
+
+[node name="map" parent="." unique_id=783881782 instance=ExtResource("1_hyk8p")]
+
+[node name="player" parent="." unique_id=9241825 instance=ExtResource("2_k2fmo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6588733)
+
+[node name="dracula" parent="." unique_id=1466895311 instance=ExtResource("3_l3cfh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
