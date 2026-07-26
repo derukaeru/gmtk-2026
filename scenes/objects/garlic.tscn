@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d27hmfqsep7n7"]
+
+[ext_resource type="PackedScene" uid="uid://biy5wtlkwhoue" path="res://scenes/objects/item.tscn" id="1_ba3jd"]
+[ext_resource type="ArrayMesh" uid="uid://d14amdhdps637" path="res://assets/models/garlic.obj" id="2_g3ukq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vxgn3"]
+size = Vector3(0.27348328, 0.17459106, 0.2461586)
+
+[node name="garlic" unique_id=179044584 instance=ExtResource("1_ba3jd")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1320793180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0055770874, 0.071121216, -0.00715065)
+shape = SubResource("BoxShape3D_vxgn3")
+
+[node name="Garlic" type="MeshInstance3D" parent="model_container" parent_id_path=PackedInt32Array(433338733) index="0" unique_id=468408762]
+transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0, 0)
+mesh = ExtResource("2_g3ukq")

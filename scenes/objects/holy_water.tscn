@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cg4p0ku88eggv"]
+
+[ext_resource type="PackedScene" uid="uid://biy5wtlkwhoue" path="res://scenes/objects/item.tscn" id="1_7rqkh"]
+[ext_resource type="ArrayMesh" uid="uid://v8umqm7qmw5h" path="res://assets/models/holy_water.obj" id="2_dauqc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y7yq7"]
+size = Vector3(0.32666016, 0.4293213, 0.42565918)
+
+[node name="holy_water" unique_id=179044584 instance=ExtResource("1_7rqkh")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1320793180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032470703, 0.18804932, -0.011779785)
+shape = SubResource("BoxShape3D_y7yq7")
+
+[node name="HolyWater" type="MeshInstance3D" parent="model_container" parent_id_path=PackedInt32Array(433338733) index="0" unique_id=263492961]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, 0, 0)
+mesh = ExtResource("2_dauqc")

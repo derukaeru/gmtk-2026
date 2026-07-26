@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://gcq7wf0og333"]
+
+[ext_resource type="PackedScene" uid="uid://biy5wtlkwhoue" path="res://scenes/objects/item.tscn" id="1_53fr7"]
+[ext_resource type="ArrayMesh" uid="uid://bnex5rrr4eflc" path="res://assets/models/crucifix.obj" id="2_ead2u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ead2u"]
+size = Vector3(0.4850464, 0.20172119, 0.47705078)
+
+[node name="crucifix" unique_id=179044584 instance=ExtResource("1_53fr7")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1320793180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022003174, 0.08187866, -0.056884766)
+shape = SubResource("BoxShape3D_ead2u")
+
+[node name="Crucifix" type="MeshInstance3D" parent="model_container" parent_id_path=PackedInt32Array(433338733) index="0" unique_id=458845066]
+transform = Transform3D(0.263982, 0.093263954, 0.0039153723, -1.0267374e-09, -0.011744507, 0.2797536, 0.093346104, -0.2637497, -0.0110726375, 0, 0, 0.11185771)
+mesh = ExtResource("2_ead2u")

@@ -37,6 +37,14 @@ window/stretch/mode="viewport"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+main=""
+
+[gui]
+
+theme/custom_font="uid://d3jwupmmqln3d"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://rnyftck6fu3t"]
+
+[ext_resource type="PackedScene" uid="uid://biy5wtlkwhoue" path="res://scenes/objects/item.tscn" id="1_5tksn"]
+[ext_resource type="ArrayMesh" uid="uid://bg3ewcnra24tm" path="res://assets/models/candle.obj" id="2_5divp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5divp"]
+size = Vector3(0.277771, 0.5214844, 0.24713135)
+
+[node name="candle" unique_id=179044584 instance=ExtResource("1_5tksn")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1320793180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019866943, 0.23925781, 0.0132751465)
+shape = SubResource("BoxShape3D_5divp")
+
+[node name="Candle" type="MeshInstance3D" parent="model_container" parent_id_path=PackedInt32Array(433338733) index="0" unique_id=1068982193]
+transform = Transform3D(-0.10352762, 0, -0.38637033, 0, 0.4, 0, 0.38637033, 0, -0.10352762, 0, 0, 0)
+mesh = ExtResource("2_5divp")

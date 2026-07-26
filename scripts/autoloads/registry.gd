@@ -11,5 +11,9 @@ var UID: Dictionary = {
 	"dracula": "uid://clh5o8jwo1ay0",
 	
 	# items
-	"stake": "uid://bh12eukujg7ie"
+	"stake": "uid://bh12eukujg7ie",
+	"garlic": "uid://d27hmfqsep7n7",
+	"candle": "uid://rnyftck6fu3t",
+	"crucifix": "uid://gcq7wf0og333",
+	"holy_water": "uid://cg4p0ku88eggv"
 }

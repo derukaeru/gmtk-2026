@@ -6,9 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://clh5o8jwo1ay0" path="res://scenes/entities/dracula.tscn" id="3_l3cfh"]
 [ext_resource type="Texture2D" uid="uid://qupf5ya41dts" path="res://assets/models/stopwatch.png" id="5_6q06x"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6q06x"]
-size = Vector3(0.52869034, 0.11230469, 0.5612526)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cg44v"]
 resource_name = "m_f34c3cf6-7f7e-e5c3-eaa0-0bb2d8c0efa2"
 albedo_texture = ExtResource("5_6q06x")
@@ -227,7 +224,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(1.0000001, 1, 1)]
+"values": [Vector3(1.4, 1.4, 1.4)]
 }
 
 [sub_resource type="Animation" id="Animation_yyfjg"]
@@ -243,7 +240,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(-1.5620697, -3.6023595, 3.1415927), Vector3(-0.14177132, -0.2395947, -0.10087587)]
+"values": [Vector3(-1.5620697, -3.6023595, 3.1415927), Vector3(-0.14177132, 0.03688293, -0.100875854)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -255,7 +252,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.1413344, 1.0265107, 0.37465805), Vector3(0.34384584, 1.6823784, 1.6305048)]
+"values": [Vector3(1.1413344, 1.0265107, 0.37465805), Vector3(0.5740876, 1.6823784, 1.6305047)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -267,7 +264,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.0000001, 1, 1), Vector3(1.85, 1.85, 1.85)]
+"values": [Vector3(1.4, 1.4, 1.4), Vector3(2, 2, 2)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b1x3f"]
@@ -276,53 +273,59 @@ _data = {
 &"show": SubResource("Animation_yyfjg")
 }
 
-[node name="main" type="Node3D" unique_id=888893369]
+[sub_resource type="BoxShape3D" id="BoxShape3D_6q06x"]
+size = Vector3(0.52869034, 0.11230469, 0.5612526)
+
+[node name="main" type="Node3D" unique_id=888893369 groups=["main"]]
 script = ExtResource("1_l3cfh")
 
 [node name="map" parent="." unique_id=783881782 instance=ExtResource("1_hyk8p")]
 
 [node name="player" parent="." unique_id=9241825 instance=ExtResource("2_k2fmo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6588733)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4945314)
 
 [node name="dracula" parent="." unique_id=1466895311 instance=ExtResource("3_l3cfh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0576549, -2.8206189)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0576549, -4.0066724)
 
 [node name="item_slots" type="Node3D" parent="." unique_id=258677090]
 
 [node name="item_0" type="Marker3D" parent="item_slots" unique_id=1662409380]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0134469, 1.0224378, 1.0011392)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0134469, 1.0224378, 2.0319476)
 
 [node name="item_1" type="Marker3D" parent="item_slots" unique_id=448676435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034406424, 1.0224378, 1.0011392)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034406424, 1.0224378, 2.0319476)
 
 [node name="item_2" type="Marker3D" parent="item_slots" unique_id=1161932808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1106832, 1.0224378, 1.0011392)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1106832, 1.0224378, 2.0319476)
 
 [node name="item_container" type="Node3D" parent="." unique_id=1109619280]
 
-[node name="stopwatch_activate" type="Area3D" parent="." unique_id=111898233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1729071, 0.95994604, 0)
+[node name="stopwatch" type="Node3D" parent="." unique_id=1741205445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6030673, 0, 0.583856)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="stopwatch_activate" unique_id=332454218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009134293, 0.110839844, 0.1731968)
-shape = SubResource("BoxShape3D_6q06x")
+[node name="stopwatch_container" type="Node3D" parent="stopwatch" unique_id=247618493]
+transform = Transform3D(1.2539966, 0.6224654, 0.0054321904, -1.0680603e-09, -0.012217185, 1.3999467, 0.6224891, -1.2539488, -0.0109430775, 1.1413344, 1.0265107, 0.37465805)
 
-[node name="stopwatch_container" type="Node3D" parent="." unique_id=247618493]
-transform = Transform3D(0.89571196, 0.44461814, 0.003880136, -7.6290035e-10, -0.008726561, 0.9999619, 0.44463512, -0.89567775, -0.007816484, 1.1413344, 1.0265107, 0.37465805)
-
-[node name="stopwatch" type="MeshInstance3D" parent="stopwatch_container" unique_id=755010942]
+[node name="stopwatch" type="MeshInstance3D" parent="stopwatch/stopwatch_container" unique_id=755010942]
 transform = Transform3D(-0.1, 0, -8.742278e-09, 0, 0.1, 0, 8.742278e-09, 0, -0.1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_ow5a4")
 
-[node name="hand_pivot" type="Node3D" parent="stopwatch_container/stopwatch" unique_id=1944630803]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 1.0317068, 0)
+[node name="hand_pivot" type="Node3D" parent="stopwatch/stopwatch_container/stopwatch" unique_id=1944630803]
+transform = Transform3D(-0.08715571, 0.9961947, 0, -0.99619466, -0.087155715, 0, 0, 0, 0.99999994, 0, 1.0317068, 0)
 
-[node name="hand" type="MeshInstance3D" parent="stopwatch_container/stopwatch/hand_pivot" unique_id=1711626013]
+[node name="hand" type="MeshInstance3D" parent="stopwatch/stopwatch_container/stopwatch/hand_pivot" unique_id=1711626013]
 transform = Transform3D(6.666665, 0, 0, 0, 6.666667, 0, 0, 0, 6.666665, 0, 0.2720561, 0)
 mesh = SubResource("BoxMesh_hujxm")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="stopwatch_container" unique_id=554306703]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="stopwatch/stopwatch_container" unique_id=554306703]
 libraries/ = SubResource("AnimationLibrary_b1x3f")
 
-[connection signal="mouse_entered" from="stopwatch_activate" to="." method="stopwatch_hover"]
-[connection signal="mouse_exited" from="stopwatch_activate" to="." method="stopwatch_unhover"]
+[node name="stopwatch_activate" type="Area3D" parent="stopwatch" unique_id=111898233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2287096, 1.1582925, 0.3920244)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="stopwatch/stopwatch_activate" unique_id=332454218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009134293, 0.110839844, 0.1731968)
+shape = SubResource("BoxShape3D_6q06x")
+
+[connection signal="mouse_entered" from="stopwatch/stopwatch_activate" to="." method="stopwatch_hover"]
+[connection signal="mouse_exited" from="stopwatch/stopwatch_activate" to="." method="stopwatch_unhover"]
