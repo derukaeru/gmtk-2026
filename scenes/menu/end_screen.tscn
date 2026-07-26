@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c688ien82car7"]
+
+[ext_resource type="Script" uid="uid://cr1h3ouvq5n5w" path="res://scenes/menu/end_screen.gd" id="1_g7v74"]
+
+[node name="end_screen" type="CanvasLayer" unique_id=1877775039]
+script = ExtResource("1_g7v74")

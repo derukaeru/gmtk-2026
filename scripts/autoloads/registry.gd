@@ -5,6 +5,7 @@ var UID: Dictionary = {
 	"splash_screen": "uid://b4ggbq71lpwo4",
 	"title_screen": "uid://dix67ojrdr6ht",
 	"pause_screen": "uid://7jemke30bxqq",
+	"end_screen": "uid://c688ien82car7",
 	"ui": "uid://bn41yp5udamit",
 	
 	"main": "uid://3foheld5syng",

@@ -185,7 +185,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_tmdn7")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q06x"]
+albedo_color = Color(0.36792865, 0.11991588, 0.05910705, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ow5a4"]
+albedo_color = Color(0.6255971, 0.6255971, 0.6255971, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_hujxm"]
+material = SubResource("StandardMaterial3D_ow5a4")
 size = Vector3(0.02, 0.105, 0.04)
 
 [sub_resource type="Animation" id="Animation_6q06x"]
@@ -333,7 +340,7 @@ script = ExtResource("1_l3cfh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4945314)
 
 [node name="dracula" parent="." unique_id=1466895311 instance=ExtResource("3_l3cfh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0576549, -4.0066724)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7907124, -4.0066724)
 
 [node name="item_slots" type="Node3D" parent="." unique_id=258677090]
 
@@ -357,6 +364,7 @@ transform = Transform3D(1.2539966, 0.6224654, 0.0054321904, -1.0680603e-09, -0.0
 [node name="stopwatch" type="MeshInstance3D" parent="stopwatch/stopwatch_container" unique_id=755010942]
 transform = Transform3D(-0.1, 0, -8.742278e-09, 0, 0.1, 0, 8.742278e-09, 0, -0.1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_ow5a4")
+surface_material_override/6 = SubResource("StandardMaterial3D_6q06x")
 
 [node name="hand_pivot" type="Node3D" parent="stopwatch/stopwatch_container/stopwatch" unique_id=1944630803]
 transform = Transform3D(-0.08715571, 0.9961947, 0, -0.99619466, -0.087155715, 0, 0, 0, 0.99999994, 0, 1.0317068, 0)
