@@ -1,6 +1,7 @@
 extends Node
 
 @onready var pause_screen = load(Registry.UID.pause_screen).instantiate()
+@onready var ui: CanvasLayer = load(Registry.UID.ui).instantiate()
 var canvas_layer = CanvasLayer.new()
 
 const DEFAULT_TIME: int = 160
@@ -27,16 +28,23 @@ enum DRACULA_SABOTAGES {
 	INTIMIDATE
 }
 var dracula_sabotages: Array[DRACULA_SABOTAGES] = []
-
 var items: Array[String] = ["stake", "garlic", "crucifix", "holy_water", "candle"]
+
+var dracula_health: int = 10
+var damage: int = 1
+var block_next_attack: bool = false
 
 func _ready() -> void:
 	add_child(canvas_layer)
 	canvas_layer.layer = 5
+	canvas_layer.add_child(ui)
 	canvas_layer.add_child(pause_screen)
 	
 	pause_screen.hide()
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	EventBus.player_item_animation_ended.connect(player_animation_end)
+	EventBus.dracula_sabotage_ended.connect(dracula_sabotage_ended)
 
 func _process(_d) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
@@ -116,19 +124,31 @@ func spawn_item_hand() -> void:
 		get_tree().create_timer(0.5 * (i + 1)).timeout.connect(spawn_item.bind(items.pick_random()))
 		
 func use_item(item_name: String, item_index: int) -> void:
-	match item_name:
-		pass
-	
 	get_tree().get_first_node_in_group("main").remove_item(item_index)
 	state = STATES.PLAYER_TURN_ANIMATION
 	
-	# use animation
+	match item_name:
+		"stake":
+			dracula_health -= damage
+			damage = 1
+		"garlic":
+			damage = 2
+		"candle":
+			time_left += 20
+		"crucifix":
+			block_next_attack = true
+		"holy_water":
+			pass
 	
+	EventBus.player_item_animation.emit(item_name)
+
+func player_animation_end() -> void:
 	state = STATES.DRACULA_TURN
 	tick_timer()
 
 func skip_turn() -> void:
-	pass
+	state = STATES.DRACULA_TURN
+	tick_timer()
 
 func spawn_dracula_sabotages() -> void:
 	dracula_sabotages = []
@@ -136,6 +156,8 @@ func spawn_dracula_sabotages() -> void:
 		dracula_sabotages.append(DRACULA_SABOTAGES.values().pick_random())
 
 func dracula_sabotage(sabotage: DRACULA_SABOTAGES) -> void:
+	state = STATES.DRACULA_TURN_ANIMATION
+	
 	match sabotage:
 		DRACULA_SABOTAGES.BLINDNESS:
 			pass
@@ -147,11 +169,7 @@ func dracula_sabotage(sabotage: DRACULA_SABOTAGES) -> void:
 			pass
 		DRACULA_SABOTAGES.INTIMIDATE:
 			pass
-	
-	state = STATES.DRACULA_TURN_ANIMATION
-	
-	# animation
-	
-	print("dracula sabotaged")
+
+func dracula_sabotage_ended() -> void:
 	state = STATES.PLAYER_TURN
 	tick_timer()

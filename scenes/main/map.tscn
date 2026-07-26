@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://1gnvl2ad6xeb"]
 
 [ext_resource type="ArrayMesh" uid="uid://bg3ewcnra24tm" path="res://assets/models/candle.obj" id="1_6do1y"]
+[ext_resource type="Texture2D" uid="uid://wpagp3lp6ikk" path="res://assets/sprites/ceiling.png" id="1_diq8l"]
+[ext_resource type="Texture2D" uid="uid://7dcskuyovovd" path="res://assets/sprites/wall.png" id="1_oqd27"]
+[ext_resource type="Texture2D" uid="uid://0ndq4ja8cds6" path="res://assets/sprites/table.png" id="2_av8ma"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ugjdr"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,14 +19,18 @@ sky = SubResource("Sky_6do1y")
 tonemap_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6do1y"]
-albedo_color = Color(0.16410872, 0.113057174, 0.08658791, 1)
+albedo_color = Color(0.4909354, 0.37103808, 0.30668345, 1)
+albedo_texture = ExtResource("1_diq8l")
+uv1_scale = Vector3(2.13, 2.13, 2.13)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ugjdr"]
 material = SubResource("StandardMaterial3D_6do1y")
 size = Vector2(8, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqd27"]
-albedo_color = Color(0.23799154, 0.17010358, 0.13491598, 1)
+albedo_color = Color(0.6156863, 0.47843137, 0.28627452, 1)
+albedo_texture = ExtResource("1_oqd27")
+uv1_scale = Vector3(1.555, 0.84, 0.725)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6do1y"]
 material = SubResource("StandardMaterial3D_oqd27")
@@ -31,7 +38,9 @@ size = Vector2(10, 4)
 orientation = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diq8l"]
-albedo_color = Color(0.37960318, 0.27728087, 0.22617278, 1)
+albedo_color = Color(0.6156863, 0.47843137, 0.28627452, 1)
+albedo_texture = ExtResource("1_oqd27")
+uv1_scale = Vector3(1.335, 1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_nbn0q"]
 material = SubResource("StandardMaterial3D_diq8l")
@@ -39,7 +48,8 @@ size = Vector2(10, 4)
 orientation = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_av8ma"]
-albedo_color = Color(0.47520614, 0.35535526, 0.29555318, 1)
+albedo_color = Color(0.6158007, 0.47882444, 0.28763935, 1)
+albedo_texture = ExtResource("1_oqd27")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_oqd27"]
 material = SubResource("StandardMaterial3D_av8ma")
@@ -47,18 +57,26 @@ size = Vector2(8, 4)
 orientation = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qs0vq"]
-albedo_color = Color(0.27684072, 0.2002581, 0.16057307, 1)
+albedo_color = Color(0.6156863, 0.47843137, 0.28627452, 1)
+albedo_texture = ExtResource("1_oqd27")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_dvu8d"]
 material = SubResource("StandardMaterial3D_qs0vq")
 size = Vector2(8, 4)
 orientation = 2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nbn0q"]
+albedo_color = Color(0.4816273, 0.3312479, 0.16523647, 1)
+albedo_texture = ExtResource("1_diq8l")
+uv1_scale = Vector3(2.155, 2.155, 2.155)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_av8ma"]
+material = SubResource("StandardMaterial3D_nbn0q")
 size = Vector2(8, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ugjdr"]
-albedo_color = Color(0.09070184, 0.17474699, 0.24128297, 1)
+albedo_color = Color(0.5541195, 0.36924064, 0.20975283, 1)
+albedo_texture = ExtResource("2_av8ma")
 
 [sub_resource type="BoxMesh" id="BoxMesh_ugjdr"]
 material = SubResource("StandardMaterial3D_ugjdr")
@@ -87,7 +105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
 mesh = SubResource("PlaneMesh_oqd27")
 
 [node name="wall4" type="MeshInstance3D" parent="room" unique_id=2136238898]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2, 5)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.010531902, 2, 4.9954967)
 mesh = SubResource("PlaneMesh_dvu8d")
 
 [node name="ceiling" type="MeshInstance3D" parent="room" unique_id=711924049]

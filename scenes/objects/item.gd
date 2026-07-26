@@ -22,15 +22,19 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 			used = true
 			
 			animation.play("pickup")
+			GameManager.ui.hide_tooltip()
 			await animation.animation_finished
 			queue_free()
 
 func _on_mouse_entered() -> void:
 	if GameManager.state != GameManager.STATES.PLAYER_TURN or used: return
 	if not spawned: return
+	
 	animation.play("hover")
+	GameManager.ui.set_tooltip(Lang.TOOLTIPS[item_name])
 
 func _on_mouse_exited() -> void:
 	if GameManager.state != GameManager.STATES.PLAYER_TURN or used: return
 	if not spawned: return
 	animation.play_backwards("hover")
+	GameManager.ui.hide_tooltip()

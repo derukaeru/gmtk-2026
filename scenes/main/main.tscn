@@ -252,7 +252,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.1413344, 1.0265107, 0.37465805), Vector3(0.5740876, 1.6823784, 1.6305047)]
+"values": [Vector3(1.1413344, 1.0265107, 0.37465805), Vector3(0.574, 1.45, 1.631)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -264,7 +264,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(1.4, 1.4, 1.4), Vector3(2, 2, 2)]
+"values": [Vector3(1.4, 1.4, 1.4), Vector3(3, 3, 3)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b1x3f"]
@@ -275,6 +275,54 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6q06x"]
 size = Vector3(0.52869034, 0.11230469, 0.5612526)
+
+[sub_resource type="Animation" id="Animation_hujxm"]
+resource_name = "candle"
+
+[sub_resource type="Animation" id="Animation_b1x3f"]
+resource_name = "crucifix"
+
+[sub_resource type="Animation" id="Animation_a8run"]
+resource_name = "garlic"
+
+[sub_resource type="Animation" id="Animation_ouso4"]
+resource_name = "holy_water"
+
+[sub_resource type="Animation" id="Animation_ow5a4"]
+resource_name = "stake"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hujxm"]
+_data = {
+&"candle": SubResource("Animation_hujxm"),
+&"crucifix": SubResource("Animation_b1x3f"),
+&"garlic": SubResource("Animation_a8run"),
+&"holy_water": SubResource("Animation_ouso4"),
+&"stake": SubResource("Animation_ow5a4")
+}
+
+[sub_resource type="Animation" id="Animation_blune"]
+resource_name = "blindness"
+
+[sub_resource type="Animation" id="Animation_th5th"]
+resource_name = "decoy"
+
+[sub_resource type="Animation" id="Animation_7smn1"]
+resource_name = "intimidate"
+
+[sub_resource type="Animation" id="Animation_raeie"]
+resource_name = "steal"
+
+[sub_resource type="Animation" id="Animation_hxu8e"]
+resource_name = "time_drain"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nvumn"]
+_data = {
+&"blindness": SubResource("Animation_blune"),
+&"decoy": SubResource("Animation_th5th"),
+&"intimidate": SubResource("Animation_7smn1"),
+&"steal": SubResource("Animation_raeie"),
+&"time_drain": SubResource("Animation_hxu8e")
+}
 
 [node name="main" type="Node3D" unique_id=888893369 groups=["main"]]
 script = ExtResource("1_l3cfh")
@@ -326,6 +374,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2287096, 1.1582925, 0.39202
 [node name="CollisionShape3D" type="CollisionShape3D" parent="stopwatch/stopwatch_activate" unique_id=332454218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009134293, 0.110839844, 0.1731968)
 shape = SubResource("BoxShape3D_6q06x")
+
+[node name="PlayerItemAnimation" type="AnimationPlayer" parent="." unique_id=546784567]
+libraries/ = SubResource("AnimationLibrary_hujxm")
+
+[node name="DraculaAnimation" type="AnimationPlayer" parent="." unique_id=528102303]
+libraries/ = SubResource("AnimationLibrary_nvumn")
 
 [connection signal="mouse_entered" from="stopwatch/stopwatch_activate" to="." method="stopwatch_hover"]
 [connection signal="mouse_exited" from="stopwatch/stopwatch_activate" to="." method="stopwatch_unhover"]
