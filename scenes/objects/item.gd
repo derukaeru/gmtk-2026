@@ -11,6 +11,10 @@ var spawned: bool = false
 var used: bool = false
 
 func _ready() -> void:
+	if GameManager.blinded:
+		blind_sprite.show()
+		model_container.hide()
+	
 	animation.play("spawn")
 	await animation.animation_finished
 	spawned = true
@@ -23,6 +27,24 @@ func _ready() -> void:
 		blind_sprite.hide()
 		model_container.show()
 	)
+	EventBus.remove_item.connect(func(index: int) -> void:
+		if item_index == index:
+			blind_sprite.hide()
+			model_container.show()
+			
+			used = true
+			animation.play("pickup")
+			await animation.animation_finished
+			queue_free()
+	)
+
+func _process(_d) -> void:
+	if GameManager.blinded and not used:
+		blind_sprite.show()
+		model_container.hide()
+	else:
+		blind_sprite.hide()
+		model_container.show()
 
 func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if GameManager.state != GameManager.STATES.PLAYER_TURN: return
@@ -45,7 +67,11 @@ func _on_mouse_entered() -> void:
 	if not spawned: return
 	
 	animation.play("hover")
-	GameManager.ui.set_tooltip(Lang.TOOLTIPS[item_name])
+	if not GameManager.can_damage and item_name == "stake":
+		GameManager.ui.set_tooltip("You can't damage Dracula this turn")
+	else:
+		if not GameManager.blinded:
+			GameManager.ui.set_tooltip(Lang.TOOLTIPS[item_name])
 
 func _on_mouse_exited() -> void:
 	if GameManager.state != GameManager.STATES.PLAYER_TURN or used: return

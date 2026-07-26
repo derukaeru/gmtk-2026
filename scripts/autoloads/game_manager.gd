@@ -28,11 +28,15 @@ enum DRACULA_SABOTAGES {
 	INTIMIDATE
 }
 var dracula_sabotages: Array[DRACULA_SABOTAGES] = []
-var items: Array[String] = ["stake", "garlic", "crucifix", "holy_water", "candle"]
+var items: Array[String] = ["stake", "stake", "stake", "garlic", "garlic", "crucifix", "crucifix", "holy_water", "holy_water", "candle"]
 
-var dracula_health: int = 10
+const DEFAULT_DRACULA_HEALTH: int = 10
+var dracula_health: int = DEFAULT_DRACULA_HEALTH
+var dracula_invincible: bool = false
+
 var damage: int = 1
 var block_next_attack: bool = false
+var can_damage: bool = true
 var blinded: bool = false
 var blinded_timer: int = 0
 
@@ -47,7 +51,6 @@ func _ready() -> void:
 	
 	EventBus.player_item_animation_ended.connect(player_animation_end)
 	EventBus.dracula_sabotage_ended.connect(dracula_sabotage_ended)
-	
 
 func _process(_d) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
@@ -99,13 +102,27 @@ func start_dracula_turn() -> void:
 	dracula_sabotage(dracula_sabotages.pick_random())
 
 func lose() -> void:
-	pass
+	var end_screen: CanvasLayer = load(Registry.UID.end_screen).instantiate()
+	add_child(end_screen)
+	end_screen.condition.text = "You Lost!"
 
 func win() -> void:
-	pass
+	var end_screen: CanvasLayer = load(Registry.UID.end_screen).instantiate()
+	add_child(end_screen)
+	end_screen.condition.text = "You Won!"
 
 func reset() -> void:
-	pass
+	dracula_health = DEFAULT_DRACULA_HEALTH
+	dracula_invincible = false
+	dracula_sabotages = []
+	damage = 1
+	can_damage = true
+	block_next_attack = false
+	blinded = false
+	blinded_timer = 0
+	
+	old_state = STATES.DEFAULT
+	state = STATES.DEFAULT
 
 func tick_timer() -> void:
 	time_left -= 5
@@ -132,21 +149,28 @@ func use_item(item_name: String, item_index: int) -> void:
 	
 	match item_name:
 		"stake":
-			dracula_health -= damage
+			if not dracula_invincible and can_damage:
+				dracula_health -= damage
 			damage = 1
 		"garlic":
-			damage = 2
+			damage += 1
 		"candle":
-			time_left += 20
+			time_left += 30
 		"crucifix":
 			block_next_attack = true
 		"holy_water":
-			pass
+			blinded = false
+			blinded_timer = 0
+			
+			can_damage = true
 	
 	blinded_timer -= 1
 	if blinded_timer <= 0:
 		blinded = false
 		EventBus.player_unblind.emit()
+	
+	if not can_damage:
+		can_damage = true
 	
 	EventBus.player_item_animation.emit(item_name)
 
@@ -156,7 +180,6 @@ func player_animation_end() -> void:
 
 func skip_turn() -> void:
 	state = STATES.DRACULA_TURN
-	tick_timer()
 
 func spawn_dracula_sabotages() -> void:
 	dracula_sabotages = []
@@ -166,6 +189,14 @@ func spawn_dracula_sabotages() -> void:
 func dracula_sabotage(sabotage: DRACULA_SABOTAGES) -> void:
 	state = STATES.DRACULA_TURN_ANIMATION
 	
+	dracula_invincible = true
+	
+	if block_next_attack:
+		block_next_attack = false
+		dracula_sabotage_ended()
+		
+		return
+	
 	match sabotage:
 		DRACULA_SABOTAGES.BLINDNESS:
 			EventBus.dracula_sabotage_animation.emit("blindness")
@@ -173,14 +204,21 @@ func dracula_sabotage(sabotage: DRACULA_SABOTAGES) -> void:
 			blinded = true
 			blinded_timer = 2
 		DRACULA_SABOTAGES.DECOY:
+			dracula_invincible = true
 			EventBus.dracula_sabotage_animation.emit("decoy")
 		DRACULA_SABOTAGES.STEAL:
 			EventBus.dracula_sabotage_animation.emit("steal")
+			EventBus.dracula_take_item.emit()
 		DRACULA_SABOTAGES.TIME_DRAIN:
+			time_left -= 15
 			EventBus.dracula_sabotage_animation.emit("time_drain")
 		DRACULA_SABOTAGES.INTIMIDATE:
+			can_damage = false
 			EventBus.dracula_sabotage_animation.emit("intimidate")
+	
+	print("sabotage")
 
 func dracula_sabotage_ended() -> void:
+	print("sabotage_end")
 	state = STATES.PLAYER_TURN
 	tick_timer()

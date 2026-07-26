@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gmtk-2026"
-run/main_scene="uid://3foheld5syng"
+run/main_scene="uid://dix67ojrdr6ht"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

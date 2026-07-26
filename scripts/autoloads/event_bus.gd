@@ -11,3 +11,6 @@ signal dracula_sabotage_ended
 
 signal player_blinded
 signal player_unblind
+
+signal dracula_take_item
+signal remove_item(index: int)

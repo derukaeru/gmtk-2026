@@ -19,6 +19,8 @@ func _ready() -> void:
 	
 	EventBus.player_item_animation.connect(player_item_animation)
 	EventBus.dracula_sabotage_animation.connect(dracula_animation)
+	EventBus.dracula_take_item.connect(take_item)
+	EventBus.remove_item.connect(remove_item)
 	
 	GameManager.start_game()
 
@@ -47,13 +49,37 @@ func set_timer(time: int) -> void:
 	hand_pivot.rotation_degrees.z = degrees
 
 func player_item_animation(item: String) -> void:
-	item_animation_player.play(item)
+	if item == "stake" and not GameManager.can_damage:
+		item_animation_player.play("stake_no_damage")
+	else:
+		item_animation_player.play(item)
 	
-	#await item_animation_player.animation_finished
+	await item_animation_player.animation_finished
 	EventBus.player_item_animation_ended.emit()
 
 func dracula_animation(sabotage: String) -> void:
 	dracula_animation_player.play(sabotage)
 	
-	#await item_animation_player.animation_finished
+	await dracula_animation_player.animation_finished
 	EventBus.dracula_sabotage_ended.emit()
+
+func take_item() -> void:
+	var avail_items: Array[int] = []
+	for i in item_slots_occupation.size():
+		if item_slots_occupation[i]:
+			avail_items.append(i)
+	
+	if avail_items.size() <= 0:
+		return
+	EventBus.remove_item.emit(avail_items.pick_random())
+
+func skip_hover() -> void:
+	GameManager.ui.set_tooltip("skip turn")
+
+func skip_unhover() -> void:
+	GameManager.ui.hide_tooltip()
+
+func skip_input(_camera, event, _event_position, _normal, _shape_idx) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+			GameManager.skip_turn()

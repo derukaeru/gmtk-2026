@@ -2,5 +2,68 @@
 
 [ext_resource type="Script" uid="uid://cr1h3ouvq5n5w" path="res://scenes/menu/end_screen.gd" id="1_g7v74"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_g7v74"]
+font_size = 48
+
 [node name="end_screen" type="CanvasLayer" unique_id=1877775039]
 script = ExtResource("1_g7v74")
+
+[node name="background" type="ColorRect" parent="." unique_id=34118616]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -152.0
+offset_right = 184.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.17254902, 0.27450982, 0.7490196)
+
+[node name="condition" type="Label" parent="." unique_id=956703354]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = -108.0
+offset_right = 104.0
+offset_bottom = -63.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Won!"
+label_settings = SubResource("LabelSettings_g7v74")
+
+[node name="new" type="Button" parent="." unique_id=2019634705]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = 84.0
+offset_right = -24.0
+offset_bottom = 131.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "new"
+
+[node name="menu" type="Button" parent="." unique_id=639948302]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = 84.0
+offset_right = 160.0
+offset_bottom = 131.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "menu"
+
+[connection signal="pressed" from="new" to="." method="_on_new_pressed"]
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]

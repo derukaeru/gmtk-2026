@@ -5,6 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://80h3cvw7egc0" path="res://scenes/entities/player.tscn" id="2_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://clh5o8jwo1ay0" path="res://scenes/entities/dracula.tscn" id="3_l3cfh"]
 [ext_resource type="Texture2D" uid="uid://qupf5ya41dts" path="res://assets/models/stopwatch.png" id="5_6q06x"]
+[ext_resource type="ArrayMesh" uid="uid://bg3ewcnra24tm" path="res://assets/models/candle.obj" id="6_a8run"]
+[ext_resource type="ArrayMesh" uid="uid://bnex5rrr4eflc" path="res://assets/models/crucifix.obj" id="7_ouso4"]
+[ext_resource type="ArrayMesh" uid="uid://d14amdhdps637" path="res://assets/models/garlic.obj" id="8_blune"]
+[ext_resource type="ArrayMesh" uid="uid://v8umqm7qmw5h" path="res://assets/models/holy_water.obj" id="9_th5th"]
+[ext_resource type="ArrayMesh" uid="uid://jjpjdtwq8wy0" path="res://assets/models/stake.obj" id="10_7smn1"]
+[ext_resource type="Texture2D" uid="uid://27r2wdgnlol4" path="res://assets/sprites/intimidate.png" id="11_ouso4"]
+[ext_resource type="ArrayMesh" uid="uid://ctry01q5i2sna" path="res://assets/models/skip.obj" id="12_blune"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cg44v"]
 resource_name = "m_f34c3cf6-7f7e-e5c3-eaa0-0bb2d8c0efa2"
@@ -283,47 +290,536 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_6q06x"]
 size = Vector3(0.52869034, 0.11230469, 0.5612526)
 
+[sub_resource type="Animation" id="Animation_nvumn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Candle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.9147997, 0.05797875, 4.7951374)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Candle:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crucifix:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.6218839, 0, 4.680646)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Crucifix:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Garlic:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-2.7635155, 0, 4.316809)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Garlic:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HolyWater:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-3.0477765, 0, 4.421056)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("HolyWater:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Stake:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Stake:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-3.581923, 0.042207003, 4.570462)]
+}
+
 [sub_resource type="Animation" id="Animation_hujxm"]
 resource_name = "candle"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Candle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.95833325, 1.9, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.85580456, 1.1830722, 3.707355), Vector3(0.21986955, 1.3974397, 2.354334), Vector3(0.21986955, 1.3974397, 2.354334), Vector3(-0.79287857, 0.96585214, 3.359604)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Candle:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.95833325, 1.9, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.41905352, 0, 0), Vector3(0.21816616, -1.4748032, 0), Vector3(-0.4190535, 1.1226307, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_b1x3f"]
 resource_name = "crucifix"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Crucifix:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.72, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2947793, 0.9985771, 3.6919727), Vector3(0.2947793, 1.5941763, 2.2669687), Vector3(0.2947793, 1.5941763, 2.2669687), Vector3(-1.4723083, 0.818491, 3.7835555)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Crucifix:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.72, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.170889, 0, 0), Vector3(-0.12157964, 0, 0), Vector3(-0.12157964, 0, 0), Vector3(-1.1251836, 0.69671184, -0.33623683)]
+}
 
 [sub_resource type="Animation" id="Animation_a8run"]
 resource_name = "garlic"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Garlic:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.6666666, 2.5333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.2108171, 1.0630895, 3.3590655), Vector3(0.71119857, 1.0630895, 1.563091), Vector3(-0.7859072, 1.0630895, 1.9366109), Vector3(-1.4796053, 1.0630895, 3.1088448)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Garlic:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.6666666, 2.5333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-1.2751987, -0.27370942, 0.07318937), Vector3(-1.2751987, 1.0146751, 0.07318938), Vector3(-1.2751987, 1.521379, 0.07318943)]
+}
 
 [sub_resource type="Animation" id="Animation_ouso4"]
 resource_name = "holy_water"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HolyWater:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.35, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1481111, 1.0108023, 3.3310144), Vector3(0.1481111, 1.6907425, 2.0582159), Vector3(0.1481111, 2.5434895, 1.9438279), Vector3(0.1481111, 2.5434895, 1.9438279), Vector3(-1.3368784, 1.537894, 4.259583)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HolyWater:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.35, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.6783785, 0), Vector3(-0.030973276, 1.6738398, 0.29097223), Vector3(-0.106181756, 1.5534621, 1.7329335), Vector3(-0.106181756, 1.5534621, 1.7329335), Vector3(-0.024313502, 3.0938075, 0.2271184)]
+}
 
 [sub_resource type="Animation" id="Animation_ow5a4"]
 resource_name = "stake"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stake:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.1983469, 1.5684831, 3.7485352), Vector3(-0.8234767, 1.8491275, -2.76811), Vector3(-0.8234768, 0.39758325, -2.7681103)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stake:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.9547999, 0, 0), Vector3(-1.4575241, -0.59276617, 0), Vector3(0.3049285, 0.06230293, -0.18680252)]
+}
+
+[sub_resource type="Animation" id="Animation_ou6is"]
+resource_name = "stake_no_damage"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stake:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.9547999, 0, 0), Vector3(-1.4999186, 0, 0), Vector3(-1.4999193, 0.5752431, 0), Vector3(-0.5636778, -2.4846106, 2.941506)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stake:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.1983469, 1.5684831, 3.7485352), Vector3(-0.5834154, 1.5684831, -3.0395198), Vector3(-1.2301342, 1.5684831, -3.9238663), Vector3(-1.2301342, 0.49480534, -4.359483)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hujxm"]
 _data = {
+&"RESET": SubResource("Animation_nvumn"),
 &"candle": SubResource("Animation_hujxm"),
 &"crucifix": SubResource("Animation_b1x3f"),
 &"garlic": SubResource("Animation_a8run"),
 &"holy_water": SubResource("Animation_ouso4"),
-&"stake": SubResource("Animation_ow5a4")
+&"stake": SubResource("Animation_ow5a4"),
+&"stake_no_damage": SubResource("Animation_ou6is")
+}
+
+[sub_resource type="Animation" id="Animation_necax"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("stopwatch:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.6030673, 0, 0.583856)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stopwatch:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("dracula:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.7907124, -4.0066724)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("map/OmniLight3D:omni_range")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [4.225701]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("map/OmniLight3D2:omni_range")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.6150012]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("intimidate:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.2657602, -3.558525)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("intimidate:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("intimidate:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_blune"]
 resource_name = "blindness"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("map/OmniLight3D:omni_range")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.41, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [4.225701, 0.0, 0.0, 4.225701]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("map/OmniLight3D2:omni_range")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.71, 1.43, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [3.6150012, 0.0, 0.0, 3.6150012]
+}
 
 [sub_resource type="Animation" id="Animation_th5th"]
 resource_name = "decoy"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("dracula:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.7907124, -4.0066724), Vector3(0, 1.2103379, -4.0066724), Vector3(0, 1.7907124, -4.0066724)]
+}
 
 [sub_resource type="Animation" id="Animation_7smn1"]
 resource_name = "intimidate"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("intimidate:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.47, 0.47, 0.47), Vector3(3, 3, 3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("intimidate:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.14759088, 1.8728063, -4.030691), Vector3(-0.148, 3.948, 3.932)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("intimidate:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_raeie"]
 resource_name = "steal"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("dracula:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.7907124, -4.0066724), Vector3(0, 1.7907124, -4.0066724)]
+}
 
 [sub_resource type="Animation" id="Animation_hxu8e"]
 resource_name = "time_drain"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("stopwatch:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.6030673, 0, 0.583856), Vector3(-0.6030673, 0.16775405, 0.583856), Vector3(-0.6030673, 0, 0.583856)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("stopwatch:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.22195353, 0.2860769, 0), Vector3(0, 0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nvumn"]
 _data = {
+&"RESET": SubResource("Animation_necax"),
 &"blindness": SubResource("Animation_blune"),
 &"decoy": SubResource("Animation_th5th"),
 &"intimidate": SubResource("Animation_7smn1"),
@@ -331,10 +827,25 @@ _data = {
 &"time_drain": SubResource("Animation_hxu8e")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_th5th"]
+size = Vector3(0.54559326, 0.6981201, 0.48599243)
+
 [node name="main" type="Node3D" unique_id=888893369 groups=["main"]]
 script = ExtResource("1_l3cfh")
 
 [node name="map" parent="." unique_id=783881782 instance=ExtResource("1_hyk8p")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="map" unique_id=1261502368]
+transform = Transform3D(1, 0, 1.0550023e-07, 0, 1, 0, -1.0550023e-07, 0, 1, -1.1941838, 1.2606279, 0.9772614)
+light_energy = 0.4
+shadow_enabled = true
+omni_range = 4.225701
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="map" unique_id=1628030110]
+transform = Transform3D(1, 0, 2.1100047e-07, 0, 1, 0, -2.1100047e-07, 0, 1, 1.1909795, 1.2809709, 0.9944397)
+light_energy = 0.4
+shadow_enabled = true
+omni_range = 3.6150012
 
 [node name="player" parent="." unique_id=9241825 instance=ExtResource("2_k2fmo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4945314)
@@ -389,5 +900,45 @@ libraries/ = SubResource("AnimationLibrary_hujxm")
 [node name="DraculaAnimation" type="AnimationPlayer" parent="." unique_id=528102303]
 libraries/ = SubResource("AnimationLibrary_nvumn")
 
+[node name="Candle" type="MeshInstance3D" parent="." unique_id=1331300302]
+transform = Transform3D(0.40000004, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -2.9147997, 0.05797875, 4.7951374)
+mesh = ExtResource("6_a8run")
+
+[node name="Crucifix" type="MeshInstance3D" parent="." unique_id=201478854]
+transform = Transform3D(0.27999988, 0, 0, 0, 0.2799999, 0, 0, 0, 0.27999994, -2.6218839, 0, 4.680646)
+mesh = ExtResource("7_ouso4")
+
+[node name="Garlic" type="MeshInstance3D" parent="." unique_id=884660388]
+transform = Transform3D(0.19999999, 0, 0, 0, 0.19999996, 0, 0, 0, 0.19999997, -2.7635155, 0, 4.316809)
+mesh = ExtResource("8_blune")
+
+[node name="HolyWater" type="MeshInstance3D" parent="." unique_id=1188353406]
+transform = Transform3D(0.49999997, 0, 0, 0, 0.50000006, 0, 0, 0, 0.49999994, -3.0477765, 0, 4.421056)
+mesh = ExtResource("9_th5th")
+
+[node name="Stake" type="MeshInstance3D" parent="." unique_id=1095784149]
+transform = Transform3D(0.1599999, 0, 0, 0, 0.15999992, 0, 0, 0, 0.15999995, -3.581923, 0.042207003, 4.570462)
+mesh = ExtResource("10_7smn1")
+
+[node name="intimidate" type="Sprite3D" parent="." unique_id=363871823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2657602, -3.558525)
+visible = false
+billboard = 1
+texture = ExtResource("11_ouso4")
+
+[node name="skip" type="Area3D" parent="." unique_id=1605567590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7432592, 0.99238956, 1.1955)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="skip" unique_id=361926854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04196167, -0.15093994, -0.03565979)
+shape = SubResource("BoxShape3D_th5th")
+
+[node name="Skip" type="MeshInstance3D" parent="skip" unique_id=813119327]
+transform = Transform3D(0.285, 0, 0, 0, 0.285, 0, 0, 0, 0.285, 0, 0, 0)
+mesh = ExtResource("12_blune")
+
 [connection signal="mouse_entered" from="stopwatch/stopwatch_activate" to="." method="stopwatch_hover"]
 [connection signal="mouse_exited" from="stopwatch/stopwatch_activate" to="." method="stopwatch_unhover"]
+[connection signal="input_event" from="skip" to="." method="skip_input"]
+[connection signal="mouse_entered" from="skip" to="." method="skip_hover"]
+[connection signal="mouse_exited" from="skip" to="." method="skip_unhover"]
