@@ -16,7 +16,9 @@ var item_slots_occupation: Array[bool] = [false, false, false]
 func _ready() -> void:
 	EventBus.add_item.connect(add_item)
 	EventBus.set_stopwatch.connect(set_timer)
+	
 	EventBus.player_item_animation.connect(player_item_animation)
+	EventBus.dracula_sabotage_animation.connect(dracula_animation)
 	
 	GameManager.start_game()
 
@@ -46,10 +48,12 @@ func set_timer(time: int) -> void:
 
 func player_item_animation(item: String) -> void:
 	item_animation_player.play(item)
-	await item_animation_player.animation_finished
+	
+	#await item_animation_player.animation_finished
 	EventBus.player_item_animation_ended.emit()
 
 func dracula_animation(sabotage: String) -> void:
 	dracula_animation_player.play(sabotage)
-	await item_animation_player.animation_finished
+	
+	#await item_animation_player.animation_finished
 	EventBus.dracula_sabotage_ended.emit()

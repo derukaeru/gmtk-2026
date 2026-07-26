@@ -2,9 +2,12 @@ extends Control
 
 signal loading_screen_ready
 @onready var animation: AnimationPlayer = $AnimationPlayer
+@onready var cover: ColorRect = $cover
 
 func _ready() -> void:
 	animation.play("fade")
+	cover.show()
+	
 	await animation.animation_finished
 	loading_screen_ready.emit()
 

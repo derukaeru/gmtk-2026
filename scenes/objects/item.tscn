@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://biy5wtlkwhoue"]
 
 [ext_resource type="Script" uid="uid://bdp36t5a3s3s4" path="res://scenes/objects/item.gd" id="1_keydj"]
+[ext_resource type="Texture2D" uid="uid://b8fruft1kglua" path="res://assets/sprites/blind.png" id="2_t8k3g"]
 
 [sub_resource type="Animation" id="Animation_2mmu4"]
 length = 0.001
@@ -104,6 +105,12 @@ script = ExtResource("1_keydj")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1984700598]
 libraries/ = SubResource("AnimationLibrary_2mmu4")
+
+[node name="blind" type="Sprite3D" parent="." unique_id=91206102]
+transform = Transform3D(0.38, 0, 0, 0, 0.38, 0, 0, 0, 0.38, 0, 0.716, 0)
+visible = false
+billboard = 1
+texture = ExtResource("2_t8k3g")
 
 [node name="model_container" type="Node3D" parent="." unique_id=433338733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.716, 0)

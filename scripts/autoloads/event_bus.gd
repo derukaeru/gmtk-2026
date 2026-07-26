@@ -8,3 +8,6 @@ signal player_item_animation_ended
 
 signal dracula_sabotage_animation(sabotage_name: String)
 signal dracula_sabotage_ended
+
+signal player_blinded
+signal player_unblind

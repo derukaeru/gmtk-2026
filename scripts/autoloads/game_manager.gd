@@ -18,7 +18,7 @@ enum STATES {
 	WON
 }
 var old_state: STATES = STATES.DEFAULT
-var state: STATES = STATES.PLAYER_TURN
+var state: STATES = STATES.DEFAULT
 
 enum DRACULA_SABOTAGES {
 	BLINDNESS,
@@ -33,6 +33,8 @@ var items: Array[String] = ["stake", "garlic", "crucifix", "holy_water", "candle
 var dracula_health: int = 10
 var damage: int = 1
 var block_next_attack: bool = false
+var blinded: bool = false
+var blinded_timer: int = 0
 
 func _ready() -> void:
 	add_child(canvas_layer)
@@ -45,6 +47,7 @@ func _ready() -> void:
 	
 	EventBus.player_item_animation_ended.connect(player_animation_end)
 	EventBus.dracula_sabotage_ended.connect(dracula_sabotage_ended)
+	
 
 func _process(_d) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
@@ -140,6 +143,11 @@ func use_item(item_name: String, item_index: int) -> void:
 		"holy_water":
 			pass
 	
+	blinded_timer -= 1
+	if blinded_timer <= 0:
+		blinded = false
+		EventBus.player_unblind.emit()
+	
 	EventBus.player_item_animation.emit(item_name)
 
 func player_animation_end() -> void:
@@ -160,15 +168,18 @@ func dracula_sabotage(sabotage: DRACULA_SABOTAGES) -> void:
 	
 	match sabotage:
 		DRACULA_SABOTAGES.BLINDNESS:
-			pass
+			EventBus.dracula_sabotage_animation.emit("blindness")
+			EventBus.player_blinded.emit()
+			blinded = true
+			blinded_timer = 2
 		DRACULA_SABOTAGES.DECOY:
-			pass
+			EventBus.dracula_sabotage_animation.emit("decoy")
 		DRACULA_SABOTAGES.STEAL:
-			pass
+			EventBus.dracula_sabotage_animation.emit("steal")
 		DRACULA_SABOTAGES.TIME_DRAIN:
-			pass
+			EventBus.dracula_sabotage_animation.emit("time_drain")
 		DRACULA_SABOTAGES.INTIMIDATE:
-			pass
+			EventBus.dracula_sabotage_animation.emit("intimidate")
 
 func dracula_sabotage_ended() -> void:
 	state = STATES.PLAYER_TURN
